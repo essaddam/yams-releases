@@ -1,0 +1,99 @@
+{
+  "name": "Yams",
+  "identifier": "com.essaddam.yams.source",
+  "subtitle": "Source officielle de Yams pour iPhone et iPad.",
+  "description": "Installez et mettez à jour Yams (jeu de Yams en français, dés 3D, solveur exact et bots 100 % hors ligne) directement sur votre iPhone et votre iPad via AltStore Classic ou SideStore.",
+  "iconURL": "https://essaddam.github.io/yams-releases/v1.0.1/icon-512.png",
+  "website": "https://essaddam.github.io/yams-releases/",
+  "tintColor": "#16A34A",
+  "nsfw": false,
+  "featuredApps": [
+    "com.essaddam.yams"
+  ],
+  "apps": [
+    {
+      "name": "Yams",
+      "bundleIdentifier": "com.essaddam.yams",
+      "developerName": "Nicolas Essaddam",
+      "subtitle": "Jeu de Yams en français, dés 3D, solveur exact et bots hors ligne.",
+      "localizedDescription": "Yams — l'application native iPhone et iPad écrite en Rust, 100 % hors ligne, sans publicité ni suivi.\n\n• Parties jusqu'à 6 joueurs (humains et bots) avec dés 3D ou plats, mode « Mes vrais dés » et prise en charge Bluetooth LE des dés connectés GoDice.\n• Solveur exact (245,87 pts de moyenne théorique) : coach (indice ou réponse), probabilités de chaque case, analyse de fin de partie et séries d'entraînement notées.\n• 9 bots fournis + atelier de création (mode simple ou avancé à 32 traits), humeur, répliques (modèle de langue local sur iPhone) et mode Battle.\n• Visages composés trait par trait, classement, fiches joueurs, trophées et historique des 200 dernières parties.\n• Table partagée sur le Wi-Fi local par QR code, second écran TV et interface adaptative iPhone & iPad.",
+      "iconURL": "https://essaddam.github.io/yams-releases/v1.0.1/icon-512.png",
+      "tintColor": "#16A34A",
+      "category": "games",
+      "screenshots": {
+        "iphone": [
+          {
+            "imageURL": "https://essaddam.github.io/yams-releases/v1.0.1/screenshots/iphone-01-accueil.jpg",
+            "width": 644,
+            "height": 1400
+          },
+          {
+            "imageURL": "https://essaddam.github.io/yams-releases/v1.0.1/screenshots/iphone-02-des-3d.jpg",
+            "width": 644,
+            "height": 1400
+          },
+          {
+            "imageURL": "https://essaddam.github.io/yams-releases/v1.0.1/screenshots/iphone-03-visage.jpg",
+            "width": 644,
+            "height": 1400
+          },
+          {
+            "imageURL": "https://essaddam.github.io/yams-releases/v1.0.1/screenshots/iphone-04-feuille-score.jpg",
+            "width": 644,
+            "height": 1400
+          }
+        ],
+        "ipad": [
+          {
+            "imageURL": "https://essaddam.github.io/yams-releases/v1.0.1/screenshots/ipad-01-accueil.jpg",
+            "width": 1400,
+            "height": 973
+          },
+          {
+            "imageURL": "https://essaddam.github.io/yams-releases/v1.0.1/screenshots/ipad-02-partie-portrait.jpg",
+            "width": 973,
+            "height": 1400
+          },
+          {
+            "imageURL": "https://essaddam.github.io/yams-releases/v1.0.1/screenshots/ipad-03-partie-paysage.jpg",
+            "width": 1400,
+            "height": 973
+          }
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.1",
+          "buildVersion": "2",
+          "date": "2026-12-24T11:16:26Z",
+          "localizedDescription": "Yams 1.0.1 (build 2) :\n• Parties jusqu'à 6 joueurs (humains et bots), dés 3D ou plats, mode « Mes vrais dés » et dés connectés GoDice (Bluetooth LE).\n• Solveur exact, coach (indice ou réponse), probabilités, analyse et séries d'entraînement notées.\n• 9 bots fournis + atelier (32 traits), visages composés, table partagée Wi-Fi et interface iPhone & iPad.\n• Mises à jour signées Ed25519 intégrées.",
+          "downloadURL": "https://github.com/essaddam/yams-releases/releases/download/v1.0.1/Yams.ipa",
+          "size": 10472839,
+          "sha256": "09b6dad04360b59dd615fe36ac3dcdc175d0ca1885f1734e56e9967f8f967682",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "L'application se connecte à vos dés GoDice pour lire vos lancers.",
+          "NSLocalNetworkUsageDescription": "Les téléphones, les tablettes et les ordinateurs du même Wi-Fi peuvent rejoindre la partie. Rien ne sort de votre réseau."
+        }
+      }
+    }
+  ],
+  "news": [
+    {
+      "identifier": "yams-v1.0.1",
+      "title": "Yams 1.0.1 est disponible",
+      "caption": "Publication sur la source AltStore officielle, compatible iPhone et iPad (iOS 15+).",
+      "date": "2026-12-24T11:16:26Z",
+      "tintColor": "#16A34A",
+      "notify": false,
+      "url": "https://essaddam.github.io/yams-releases/",
+      "appID": "com.essaddam.yams"
+    }
+  ]
+}

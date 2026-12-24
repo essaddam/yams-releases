@@ -7,38 +7,191 @@
   <style>
     :root { color-scheme: dark; }
     body {
-      margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px;
-      background: #0c3125; color: #f4f7f5;
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: max(24px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      background: #0c3125;
+      color: #f4f7f5;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
       box-sizing: border-box;
     }
     main {
-      width: 100%; max-width: 420px; background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 24px;
-      padding: 28px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-sizing: border-box;
     }
-    img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    img {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
     h1 { margin: 16px 0 4px; font-size: 26px; }
-    .meta { margin: 0 0 22px; color: rgba(244,247,245,0.72); font-size: 14px; }
+    .meta { margin: 0 0 20px; color: rgba(244, 247, 245, 0.72); font-size: 14px; }
     .actions { display: flex; flex-direction: column; gap: 10px; }
-    a.btn {
-      display: block; padding: 15px 20px; border-radius: 14px;
-      background: #22c55e; color: #052e16; font-weight: 700; font-size: 16px; text-decoration: none;
+    a.btn, button.btn {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: #22c55e;
+      color: #052e16;
+      font: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.25;
+      text-decoration: none;
+      cursor: pointer;
+      box-sizing: border-box;
     }
-    a.btn:active { opacity: 0.85; }
+    a.btn.altstore {
+      background: #0d9488;
+      color: #ffffff;
+    }
     a.btn.secondary {
-      background: rgba(255,255,255,0.12); color: #f4f7f5; font-weight: 600; font-size: 14px; padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f7f5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-weight: 600;
+      font-size: 14px;
+      min-height: 44px;
+      padding: 12px 16px;
+    }
+    a.btn:active, button.btn:active { opacity: 0.85; }
+    .hint {
+      margin: 10px 0 4px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(244, 247, 245, 0.72);
+    }
+    .altstore-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+    }
+    .altstore-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .altstore-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f4f7f5;
+    }
+    .altstore-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+    }
+    .altstore-desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(244, 247, 245, 0.74);
+    }
+    .altstore-cta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .altstore-cta a.btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 11px 14px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .copy-url {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.28);
+      color: #f4f7f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      box-sizing: border-box;
+    }
+    .copy-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f7f5;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn.copied {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+    .altstore-sub {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      color: rgba(244, 247, 245, 0.7);
+    }
+    .altstore-sub a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .other-title {
+      margin: 20px 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(244, 247, 245, 0.56);
     }
     .links {
-      margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 13px;
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13px;
     }
     .links a { color: #86efac; text-decoration: none; }
     .note {
-      margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12);
-      font-size: 12px; line-height: 1.5; color: rgba(244,247,245,0.72); text-align: left;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(244, 247, 245, 0.72);
+      text-align: left;
     }
-    .note [hidden] { display: none; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; word-break: break-all; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body>
@@ -46,41 +199,130 @@
     <img src="v1.0.1/icon-512.png" alt="Icône Yams">
     <h1>Yams</h1>
     <p class="meta">Version 1.0.1 (build 2) · iOS &amp; Android</p>
-    <div class="actions">
-      <a class="btn" data-platform="ios" href="itms-services://?action=download-manifest&amp;url=https://essaddam.github.io/yams-releases/v1.0.1/manifest.plist">Installer sur iPhone (OTA)</a>
-      <a class="btn" data-platform="android" href="https://github.com/essaddam/yams-releases/releases/download/v1.0.1/Yams-1.0.1-android.apk">Télécharger sur Android (.apk)</a>
-    </div>
+
+    <div class="actions" id="primary-actions"></div>
+    <p class="hint" id="platform-hint"></p>
+
+    <section class="altstore-box" aria-label="Source AltStore Classic et SideStore">
+      <div class="altstore-head">
+        <span class="altstore-title">AltStore Classic / SideStore</span>
+        <span class="altstore-badge">iPhone &amp; iPad · iOS 15+</span>
+      </div>
+      <p class="altstore-desc">
+        Ajoutez la source officielle dans AltStore Classic ou SideStore pour installer et mettre à jour Yams sur n'importe quel iPhone ou iPad (sans profil Ad Hoc).
+      </p>
+      <div class="altstore-cta">
+        <a class="btn altstore" href="altstore://source?url=https://essaddam.github.io/yams-releases/source.json">
+          Ajouter dans AltStore
+        </a>
+      </div>
+      <div class="copy-row">
+        <input
+          class="copy-url"
+          id="altstore-url"
+          type="text"
+          readonly
+          aria-label="URL de la source AltStore"
+          value="https://essaddam.github.io/yams-releases/source.json"
+        >
+        <button class="copy-btn" id="copy-altstore-btn" type="button">Copier</button>
+      </div>
+      <p class="altstore-sub">
+        Ou dans <a href="sidestore://source?url=https://essaddam.github.io/yams-releases/source.json">SideStore</a> ·
+        <a href="source.json">Voir source.json</a>
+      </p>
+    </section>
+
+    <div class="other-title" id="other-title">Autres plateformes</div>
+    <div class="actions" id="other-actions"></div>
+
     <div class="links">
+      <a href="source.json">source.json</a>
       <a href="v1.0.1/manifest.plist">manifest.plist</a>
+      <a href="privacy.html">Confidentialité</a>
       <a href="https://github.com/essaddam/yams-releases/releases/latest/download/latest.json">latest.json</a>
-      <a href="https://github.com/essaddam/yams-releases/releases/download/v1.0.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
+      <a href="https://github.com/essaddam/yams-releases/releases/download/v1.0.1/SHA256SUMS.txt">SHA-256</a>
     </div>
+
     <div class="note">
-      <div data-note="ios"><strong>iPhone (Safari)</strong> : touchez « Installer sur iPhone (OTA) » puis confirmez la fenêtre système iOS. Les prochaines versions se détectent dans l'app (Réglages › Mises à jour).</div>
-      <div data-note="android"><strong>Android</strong> : téléchargez puis ouvrez l'APK (autorisez l'installation si demandé). Les mises à jour suivantes se téléchargent et s'installent directement depuis l'application.</div>
-      <br>
-      iOS SHA-256 : <code>09b6dad04360b59dd615fe36ac3dcdc175d0ca1885f1734e56e9967f8f967682</code><br>
-      Android SHA-256 : <code>b4deae0d8b539cbefbd46e4c4fb22575ddc3fe7b39bdd253e82d64821c0d5bc1</code>
+      <strong>Mises à jour automatiques signées (Ed25519)</strong> : les nouvelles versions sont détectées directement depuis l'application (OTA sur iPhone/iPad, installation directe sur Android APK, et source AltStore).<br><br>
+      Identifiant : <code>com.essaddam.yams</code><br>
+      Source AltStore : <code>https://essaddam.github.io/yams-releases/source.json</code><br>
+      iOS IPA (10,0 Mio) : <code>09b6dad04360b59dd615fe36ac3dcdc175d0ca1885f1734e56e9967f8f967682</code><br>
+      Android APK (18,6 Mio) : <code>b4deae0d8b539cbefbd46e4c4fb22575ddc3fe7b39bdd253e82d64821c0d5bc1</code>
     </div>
   </main>
   <script>
     (function () {
+      var ALTSTORE_SOURCE_URL = "https://essaddam.github.io/yams-releases/source.json";
+      var ITEMS = {
+        ios: {
+          label: "Installer sur iPhone (OTA Ad Hoc)",
+          href: "itms-services://?action=download-manifest&url=https://essaddam.github.io/yams-releases/v1.0.1/manifest.plist",
+          hint: "Touchez le bouton OTA dans Safari (appareils du profil Ad Hoc) ou ajoutez la source AltStore / SideStore ci-dessous pour tout iPhone et iPad."
+        },
+        android: {
+          label: "Télécharger sur Android (APK · 18,6 Mio)",
+          href: "https://github.com/essaddam/yams-releases/releases/download/v1.0.1/Yams-1.0.1-android.apk",
+          hint: "Téléchargez puis ouvrez l'APK signé release sur votre appareil Android. Les mises à jour suivantes se feront directement depuis l'application."
+        }
+      };
+
       var ua = navigator.userAgent || "";
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      var current = isAndroid ? "android" : (isIOS ? "ios" : null);
-      if (!current) return;
-      var actions = document.querySelector(".actions");
-      var btns = Array.prototype.slice.call(document.querySelectorAll("a.btn[data-platform]"));
-      btns.forEach(function (btn) {
-        if (btn.getAttribute("data-platform") === current) {
-          actions.insertBefore(btn, actions.firstChild);
+      var detected = isAndroid ? "android" : (isIOS ? "ios" : null);
+
+      var primary = document.getElementById("primary-actions");
+      var other = document.getElementById("other-actions");
+      var hint = document.getElementById("platform-hint");
+      var otherTitle = document.getElementById("other-title");
+
+      function makeLink(item, isPrimary) {
+        var a = document.createElement("a");
+        a.className = isPrimary ? "btn" : "btn secondary";
+        a.href = item.href;
+        a.textContent = item.label;
+        return a;
+      }
+
+      if (detected) {
+        primary.appendChild(makeLink(ITEMS[detected], true));
+        hint.textContent = ITEMS[detected].hint;
+        ["ios", "android"].forEach(function (key) {
+          if (key !== detected) other.appendChild(makeLink(ITEMS[key], false));
+        });
+      } else {
+        otherTitle.style.display = "none";
+        hint.textContent = "Choisissez la plateforme de votre appareil ou ajoutez la source AltStore.";
+        ["ios", "android"].forEach(function (key) {
+          primary.appendChild(makeLink(ITEMS[key], true));
+        });
+      }
+
+      var urlInput = document.getElementById("altstore-url");
+      var copyBtn = document.getElementById("copy-altstore-btn");
+      var resetTimer = null;
+
+      function markCopied() {
+        copyBtn.textContent = "Copié ✓";
+        copyBtn.classList.add("copied");
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          copyBtn.textContent = "Copier";
+          copyBtn.classList.remove("copied");
+        }, 2000);
+      }
+
+      urlInput.addEventListener("click", function () { urlInput.select(); });
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ALTSTORE_SOURCE_URL).then(markCopied).catch(function () {
+            urlInput.focus(); urlInput.select(); document.execCommand("copy"); markCopied();
+          });
         } else {
-          btn.classList.add("secondary");
+          urlInput.focus(); urlInput.select(); document.execCommand("copy"); markCopied();
         }
-      });
-      document.querySelectorAll("[data-note]").forEach(function (el) {
-        if (el.getAttribute("data-note") !== current) el.hidden = true;
       });
     })();
   </script>
