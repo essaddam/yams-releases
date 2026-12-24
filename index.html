@@ -3,90 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Yams — Installation iOS v1.0.0</title>
+  <title>Yams — Installation v1.0.1</title>
   <style>
     :root { color-scheme: dark; }
     body {
-      margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: #0c3125;
-      color: #f4f7f5;
+      margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+      background: #0c3125; color: #f4f7f5;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
       box-sizing: border-box;
     }
     main {
-      width: 100%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      width: 100%; max-width: 420px; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 24px;
+      padding: 28px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
     }
-    img {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
+    img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
     h1 { margin: 16px 0 4px; font-size: 26px; }
-    .meta { margin: 0 0 22px; color: rgba(244, 247, 245, 0.72); font-size: 14px; }
+    .meta { margin: 0 0 22px; color: rgba(244,247,245,0.72); font-size: 14px; }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
     a.btn {
-      display: block;
-      padding: 15px 20px;
-      border-radius: 14px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: 700;
-      font-size: 16px;
-      text-decoration: none;
+      display: block; padding: 15px 20px; border-radius: 14px;
+      background: #22c55e; color: #052e16; font-weight: 700; font-size: 16px; text-decoration: none;
     }
     a.btn:active { opacity: 0.85; }
+    a.btn.secondary {
+      background: rgba(255,255,255,0.12); color: #f4f7f5; font-weight: 600; font-size: 14px; padding: 12px 16px;
+    }
     .links {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      font-size: 13px;
+      margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 13px;
     }
     .links a { color: #86efac; text-decoration: none; }
     .note {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 12px;
-      line-height: 1.5;
-      color: rgba(244, 247, 245, 0.72);
-      text-align: left;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px; line-height: 1.5; color: rgba(244,247,245,0.72); text-align: left;
     }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      word-break: break-all;
-    }
+    .note [hidden] { display: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; word-break: break-all; }
   </style>
 </head>
 <body>
   <main>
-    <img src="v1.0.0/icon-512.png" alt="Icône Yams">
+    <img src="v1.0.1/icon-512.png" alt="Icône Yams">
     <h1>Yams</h1>
-    <p class="meta">Version 1.0.0 (build 1) · iOS Ad Hoc · 9,9 Mio</p>
-    <a class="btn" href="itms-services://?action=download-manifest&amp;url=https://essaddam.github.io/yams-releases/v1.0.0/manifest.plist">
-      Installer sur iPhone
-    </a>
+    <p class="meta">Version 1.0.1 (build 2) · iOS &amp; Android</p>
+    <div class="actions">
+      <a class="btn" data-platform="ios" href="itms-services://?action=download-manifest&amp;url=https://essaddam.github.io/yams-releases/v1.0.1/manifest.plist">Installer sur iPhone (OTA)</a>
+      <a class="btn" data-platform="android" href="https://github.com/essaddam/yams-releases/releases/download/v1.0.1/Yams-1.0.1-android.apk">Télécharger sur Android (.apk)</a>
+    </div>
     <div class="links">
-      <a href="v1.0.0/manifest.plist">manifest.plist</a>
-      <a href="https://github.com/essaddam/yams-releases/releases/download/v1.0.0/Yams.ipa">Yams.ipa</a>
+      <a href="v1.0.1/manifest.plist">manifest.plist</a>
+      <a href="https://github.com/essaddam/yams-releases/releases/latest/download/latest.json">latest.json</a>
+      <a href="https://github.com/essaddam/yams-releases/releases/download/v1.0.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
     </div>
     <div class="note">
-      <strong>Installation OTA (Safari sur iPhone)</strong> : touchez « Installer sur iPhone » puis confirmez la fenêtre système iOS. Le téléchargement démarre sur l'écran d'accueil.<br><br>
-      Signature : Ad Hoc (<code>com.essaddam.yams</code>)<br>
-      SHA-256 : <code>084ab64c028f961e01c637e3cbebaead2a7a0ff0e6f22cdaceb12d646e1dd21d</code>
+      <div data-note="ios"><strong>iPhone (Safari)</strong> : touchez « Installer sur iPhone (OTA) » puis confirmez la fenêtre système iOS. Les prochaines versions se détectent dans l'app (Réglages › Mises à jour).</div>
+      <div data-note="android"><strong>Android</strong> : téléchargez puis ouvrez l'APK (autorisez l'installation si demandé). Les mises à jour suivantes se téléchargent et s'installent directement depuis l'application.</div>
+      <br>
+      iOS SHA-256 : <code>09b6dad04360b59dd615fe36ac3dcdc175d0ca1885f1734e56e9967f8f967682</code><br>
+      Android SHA-256 : <code>b4deae0d8b539cbefbd46e4c4fb22575ddc3fe7b39bdd253e82d64821c0d5bc1</code>
     </div>
   </main>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var current = isAndroid ? "android" : (isIOS ? "ios" : null);
+      if (!current) return;
+      var actions = document.querySelector(".actions");
+      var btns = Array.prototype.slice.call(document.querySelectorAll("a.btn[data-platform]"));
+      btns.forEach(function (btn) {
+        if (btn.getAttribute("data-platform") === current) {
+          actions.insertBefore(btn, actions.firstChild);
+        } else {
+          btn.classList.add("secondary");
+        }
+      });
+      document.querySelectorAll("[data-note]").forEach(function (el) {
+        if (el.getAttribute("data-note") !== current) el.hidden = true;
+      });
+    })();
+  </script>
 </body>
 </html>
